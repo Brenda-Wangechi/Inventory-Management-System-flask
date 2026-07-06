@@ -1,14 +1,12 @@
 # Flask imports for building the web API.
 from flask import Flask, jsonify, request, abort
-from flask_cors import CORS
 
 # Import the in-memory inventory dataset and helper functions.
 from data_store import inventory_items, find_item, get_next_id
 import external_api
 
-# Create the Flask application instance and enable CORS for the React frontend.
+# Create the Flask application instance.
 app = Flask(__name__)
-CORS(app)
 
 
 @app.route("/inventory", methods=["GET"])
